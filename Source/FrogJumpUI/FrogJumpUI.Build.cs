@@ -22,6 +22,7 @@ public class FrogJumpUI : ModuleRules
 				"Engine",
 				"Slate",
 				"SlateCore",
+				"UMG",
 				"EnhancedInput",
 				"DeveloperSettings"
 			}
