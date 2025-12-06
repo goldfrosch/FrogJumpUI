@@ -141,11 +141,6 @@ void UBaseUIController::AppearUI()
 
 	ChangeInputActionToUI(false);
 
-	FInputModeGameAndUI InputMode;
-	InputMode.SetWidgetToFocus(GetView()->TakeWidget());
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-
-	PlayerController->SetInputMode(InputMode);
 	PlayerController->SetShowMouseCursor(true);
 
 	OnFinishDefaultTickAnimation();
