@@ -130,7 +130,7 @@ void UBaseUIController::BindInputAction(UEnhancedInputComponent* InputComponent)
 
 void UBaseUIController::AppearUI()
 {
-	if (GetCurrentLayer() == EUILayer::Gameplay)
+	if (GetCurrentLayer() == EUILayer::Gameplay && !IsShowMouseCursor)
 	{
 		const FInputModeGameOnly InputMode;
 		PlayerController->SetInputMode(InputMode);
