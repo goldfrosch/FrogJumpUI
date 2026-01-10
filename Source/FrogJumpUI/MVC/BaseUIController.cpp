@@ -130,7 +130,7 @@ void UBaseUIController::BindInputAction(UEnhancedInputComponent* InputComponent)
 
 void UBaseUIController::AppearUI()
 {
-	if (GetCurrentLayer() == EUILayer::Gameplay)
+	if (GetCurrentLayer() == EUILayer::Gameplay && !IsShowMouseCursor)
 	{
 		const FInputModeGameOnly InputMode;
 		PlayerController->SetInputMode(InputMode);
@@ -141,11 +141,6 @@ void UBaseUIController::AppearUI()
 
 	ChangeInputActionToUI(false);
 
-	FInputModeGameAndUI InputMode;
-	InputMode.SetWidgetToFocus(GetView()->TakeWidget());
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-
-	PlayerController->SetInputMode(InputMode);
 	PlayerController->SetShowMouseCursor(true);
 
 	OnFinishDefaultTickAnimation();
