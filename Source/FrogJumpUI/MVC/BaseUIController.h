@@ -23,8 +23,11 @@ public:
 
 	virtual void InitializeSettingToPlayerController(APlayerController* PC);
 
-	TObjectPtr<UBaseUIModel> GetModel() { return Model; }
-	TObjectPtr<UBaseUIView> GetView() const { return View; }
+	template<typename T = UBaseUIModel>
+	TObjectPtr<T> GetModel() const { return Model ? Cast<T>(Model) : nullptr; }
+	template<typename T = UBaseUIView>
+	TObjectPtr<T> GetView() const { return View ? Cast<T>(View) : nullptr; }
+	
 	TObjectPtr<APlayerController> GetPlayerController() const { return PlayerController; }
 
 	EUILayer GetCurrentLayer() const { return CurrentLayer; }
