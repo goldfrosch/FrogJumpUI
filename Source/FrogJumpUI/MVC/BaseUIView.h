@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "Blueprint/UserWidget.h"
 
@@ -17,7 +17,8 @@ public:
 	TObjectPtr<UWidgetAnimation> GetDefaultStartAnimation() const { return DefaultStartAnimation; }
 	TObjectPtr<UWidgetAnimation> GetDefaultEndAnimation() const { return DefaultEndAnimation; }
 	
-	TObjectPtr<UBaseUIController> GetController() { return Controller; }
+	template<typename T = UBaseUIController>
+	TObjectPtr<T> GetController() const { return Controller ? Cast<T>(Controller) : nullptr; }
 
 	FWidgetAnimationDynamicEvent TickAnimationEndNotified;
 	FWidgetAnimationDynamicEvent StartAnimationFinishNotified;
@@ -27,7 +28,9 @@ public:
 
 protected:
 	virtual void NativeConstruct() override;
-	TObjectPtr<UBaseUIModel> GetModel() { return Model;}
+
+	template<typename T = UBaseUIModel>
+	TObjectPtr<T> GetModel() const { return Model ? Cast<T>(Model) : nullptr; }
 
 private:
 	UPROPERTY(Transient, meta=(BindWidgetAnimOptional))
