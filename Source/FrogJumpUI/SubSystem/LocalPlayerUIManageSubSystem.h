@@ -16,12 +16,15 @@ class FROGJUMPUI_API ULocalPlayerUIManageSubSystem
 	GENERATED_BODY()
 
 public:
+	/** UI 서브시스템 초기화 (기본 Initialize와 구분) */
+	UFUNCTION(BlueprintCallable)
+	void InitializeUI();
+	
 	const TArray<FString>& GetWidgetStack() const { return WidgetStack; }
 
-	/** UI 서브시스템 초기화 (기본 Initialize와 구분) */
-	void InitializeUI();
-
+	UFUNCTION(BlueprintCallable)
 	void PushWidget(const FString& Key);
+	UFUNCTION(BlueprintCallable)
 	void PopWidget();
 	FString GetTopStackUI() const;
 	static TSubclassOf<UBaseUIView> GetViewClasses(const FString& Key);

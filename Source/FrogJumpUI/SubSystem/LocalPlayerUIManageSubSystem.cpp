@@ -1,4 +1,4 @@
-﻿#include "LocalPlayerUIManageSubSystem.h"
+#include "LocalPlayerUIManageSubSystem.h"
 
 #include "Blueprint/UserWidget.h"
 #include "FrogJumpUI/MVC/BaseUIController.h"
@@ -10,6 +10,8 @@ void ULocalPlayerUIManageSubSystem::InitializeUI()
 {
 	if (!IsPlayerInLocalControlled())
 	{
+		UE_LOG(LogTemp, Warning
+				, TEXT("Player Controller가 Local Controller여야 합니다."));
 		return;
 	}
 
@@ -17,13 +19,12 @@ void ULocalPlayerUIManageSubSystem::InitializeUI()
 	if (!UISettings)
 	{
 		UE_LOG(LogTemp, Warning
-				, TEXT("MSUISettings를 찾을 수 없습니다. 프로젝트 세팅에서 UI Settings를 확인해주세요."));
+				, TEXT("UI Settings를 찾을 수 없습니다. 프로젝트 세팅에서 UI Settings를 확인해주세요."));
 		return;
 	}
 
 	// 프로젝트 세팅에서 모든 UI 키를 가져와서 레이어를 설정합니다.
-	const TArray<FString> AllKeys = UISettings->GetAllKeys();
-	for (const FString& Key : AllKeys)
+	for (const FString& Key : UISettings->GetAllKeys())
 	{
 		if (Key.StartsWith(TEXT("Gameplay_")))
 		{
@@ -57,7 +58,6 @@ void ULocalPlayerUIManageSubSystem::PushWidget(const FString& Key)
 	if (!WidgetStack.IsEmpty())
 	{
 		const FString& LastKey = WidgetStack.Last();
-
 		if (WidgetLayers[Key] != EUILayer::Modal && ControllerInstances.
 			Contains(LastKey))
 		{
@@ -77,7 +77,7 @@ void ULocalPlayerUIManageSubSystem::PushWidget(const FString& Key)
 
 	if (!ControllerInstances.Contains(Key))
 	{
-		TSubclassOf<UBaseUIView> ViewClass = GetUIViewClassFromSettings(Key);
+		const TSubclassOf<UBaseUIView> ViewClass = GetUIViewClassFromSettings(Key);
 		if (!ViewClass)
 		{
 			UE_LOG(LogTemp, Error, TEXT("UI 클래스를 찾을 수 없습니다: %s"), *Key);
@@ -201,7 +201,9 @@ UBaseUIView* ULocalPlayerUIManageSubSystem::CreateUIInstance(const FString& Key)
 
 const UFrogUISettings* ULocalPlayerUIManageSubSystem::GetUISettings()
 {
-	return GetDefault<UFrogUISettings>();
+	UFrogUISettings* const Settings = GetMutableDefault<UFrogUISettings>();
+	Settings->LoadConfig();
+	return Settings;
 }
 
 TSubclassOf<UBaseUIView> ULocalPlayerUIManageSubSystem::GetUIViewClassFromSettings(
