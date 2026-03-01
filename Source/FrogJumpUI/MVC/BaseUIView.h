@@ -24,8 +24,6 @@ public:
 	FWidgetAnimationDynamicEvent StartAnimationFinishNotified;
 	FWidgetAnimationDynamicEvent EndAnimationFinishNotified;
 
-	virtual void InitializeMVC();
-
 protected:
 	virtual void NativeConstruct() override;
 
